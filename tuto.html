@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holidays — jouer sans lag</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--fond:#e7eae6;--panneau:#f7f8f5;--creux:#d8ddd7;--encre:#1c2421;--doux:#55625c;--trait:#c3cac3;--vert:#0f7a49;--or:#8a5a00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--fond:#121514;--panneau:#1b201f;--creux:#0d100f;--encre:#e3e9e5;--doux:#9aa8a1;--trait:#2e3734;--vert:#57d492;--or:#f2bb4e;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.6 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+a{color:var(--vert)}
+header{position:sticky;top:0;z-index:2;background:#232b29;color:#eef3ee;border-bottom:4px solid #2f9e68;padding:10px 16px}
+.bandeau{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.marque{font:700 22px/1 "Pixelify Sans",Consolas,monospace;color:#f2bb4e;text-shadow:2px 2px 0 #000}
+.jauge{flex:1;height:12px;background:#080a09;border:2px solid #4a5551}
+.jauge i{display:block;height:100%;width:0;background:#57d492;transition:width .25s}
+#compte{font-size:14px;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:28px 16px 80px}
+h1{font:700 clamp(30px,7vw,46px)/1.1 "Pixelify Sans",Consolas,monospace;margin:0 0 8px;text-wrap:balance}
+h2{font:600 24px/1.2 "Pixelify Sans",Consolas,monospace;margin:0 0 6px;color:var(--vert)}
+.intro{color:var(--doux);margin:0 0 22px}
+.avant,.etape,details,.fin{background:var(--panneau);border:2px solid var(--trait);padding:18px;margin:0 0 16px}
+.avant ul{margin:6px 0 0;padding-left:20px}
+.etape{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px}
+.num{width:48px;height:48px;display:grid;place-items:center;font:700 24px "Pixelify Sans",Consolas,monospace;background:var(--creux);border:2px solid var(--trait)}
+.etape.ok{border-color:var(--vert)}
+.etape.ok .num{background:var(--vert);color:var(--panneau)}
+.etape p{margin:6px 0}
+.duree{font-size:14px;color:var(--doux)}
+.bouton{display:inline-block;background:var(--vert);color:var(--panneau);border:0;padding:10px 16px;font:700 16px inherit;text-decoration:none;cursor:pointer;margin:6px 0}
+.schema{margin:12px 0;border:2px dashed var(--trait);background:var(--creux);padding:14px;font-size:15px}
+.schema small{display:block;color:var(--doux);margin-bottom:8px}
+.fenetre{background:var(--panneau);border:2px solid var(--trait);padding:10px}
+.ligne{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.faux{display:inline-block;border:2px solid var(--trait);background:var(--creux);padding:4px 12px}
+.faux.vise{border-color:var(--or);color:var(--or);font-weight:700}
+code{font:700 16px Consolas,monospace;background:var(--creux);border:1px solid var(--trait);padding:2px 7px;overflow-wrap:anywhere}
+.adresse{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.adresse code{font-size:22px;padding:6px 12px}
+.copier{border:2px solid var(--trait);background:var(--panneau);color:var(--encre);font:inherit;padding:6px 12px;cursor:pointer}
+.fait{display:flex;gap:10px;align-items:center;margin-top:10px;cursor:pointer;font-weight:700}
+.fait input{width:20px;height:20px;accent-color:var(--vert)}
+details{padding:12px 18px}
+summary{cursor:pointer;font-weight:700}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (max-width:520px){.etape{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="bandeau"><span class="marque">HOLIDAYS</span><div class="jauge"><i id="barre"></i></div><span id="compte">0 / 5</span></div></header>
+<main>
+<h1>Jouer sans lag, en 5 étapes</h1>
+<p class="intro">Environ 5 minutes, une seule fois. Tailscale est un programme gratuit qui relie ton PC à celui du serveur par un chemin plus court.</p>
+
+<div class="avant">
+<strong>Avant de commencer, il te faut :</strong>
+<ul>
+<li>un PC Windows ou Mac avec Minecraft Java <b>26.3</b> ;</li>
+<li>le <b>lien d'invitation</b> envoyé en privé par PetitMouton_MC ;</li>
+<li>un compte Google, Microsoft, Apple ou GitHub (pour te connecter à Tailscale).</li>
+</ul>
+</div>
+
+<section class="etape">
+<div class="num">1</div><div>
+<h2>Accepte l'invitation</h2>
+<p class="duree">1 minute</p>
+<p>Clique sur le lien reçu en privé. Connecte-toi avec ton compte, puis accepte. Si Tailscale pose des questions de départ, réponds au plus simple : usage <b>personnel</b>.</p>
+<div class="schema"><small>Schéma simplifié : ton écran peut être un peu différent, et en anglais.</small><div class="fenetre"><div class="ligne"><span>Quelqu'un partage un PC avec toi</span><span class="faux vise">Accept</span></div></div></div>
+<p><b>Retiens le compte utilisé</b> : tu reprends le même à l'étape 3.</p>
+<label class="fait"><input type="checkbox"> C'est fait</label>
+</div></section>
+
+<section class="etape">
+<div class="num">2</div><div>
+<h2>Installe Tailscale</h2>
+<p class="duree">2 minutes</p>
+<p>Prends-le <b>uniquement</b> sur le site officiel. Ouvre le fichier téléchargé et laisse les choix proposés.</p>
+<a class="bouton" href="https://tailscale.com/download" target="_blank" rel="noopener">Télécharger Tailscale</a>
+<label class="fait"><input type="checkbox"> C'est fait</label>
+</div></section>
+
+<section class="etape">
+<div class="num">3</div><div>
+<h2>Connecte Tailscale</h2>
+<p class="duree">30 secondes</p>
+<p>Sous Windows, l'icône est <b>en bas à droite, près de l'heure</b> (parfois cachée sous la petite flèche <b>^</b>). Sous Mac, elle est en haut. Clique dessus, puis <b>Log in</b>, avec <b>le même compte</b> qu'à l'étape 1.</p>
+<div class="schema"><small>Schéma : la barre en bas de l'écran sous Windows.</small><div class="fenetre"><div class="ligne"><span>…</span><span><span class="faux vise">^</span> <span class="faux">Tailscale</span> <span class="faux">12:00</span></span></div></div></div>
+<p>Quand il affiche <b>Connected</b>, c'est bon. Laisse-le allumé pendant que tu joues.</p>
+<label class="fait"><input type="checkbox"> C'est fait</label>
+</div></section>
+
+<section class="etape">
+<div class="num">4</div><div>
+<h2>Ajoute le serveur dans Minecraft</h2>
+<p class="duree">30 secondes</p>
+<p><b>Multijoueur</b> → <b>Ajouter un serveur</b>. Nom : <code>Holidays</code>. Adresse :</p>
+<div class="adresse"><code id="ip">100.75.82.107</code><button class="copier" data-copie="ip">Copier</button></div>
+<label class="fait"><input type="checkbox"> C'est fait</label>
+</div></section>
+
+<section class="etape">
+<div class="num">5</div><div>
+<h2>Entre en jeu</h2>
+<p class="duree">1 minute</p>
+<p>Envoie ton <b>pseudo exact</b> dans #pseudos sur Discord et attends d'être ajouté. À la première connexion, tape :</p>
+<p><code>/register motdepasse motdepasse</code></p>
+<p>8 caractères minimum, et un mot de passe que tu n'utilises <b>nulle part ailleurs</b>. Les fois suivantes : <code>/login motdepasse</code></p>
+<label class="fait"><input type="checkbox"> Je suis en jeu</label>
+</div></section>
+
+<h2>Ça ne marche pas ?</h2>
+<details><summary>Minecraft dit qu'il ne trouve pas le serveur</summary><p>Vérifie que Tailscale affiche <b>Connected</b>, que tu as bien accepté l'invitation avec ce même compte, et que l'hôte a allumé le serveur.</p></details>
+<details><summary>« Tu n'es pas sur la liste blanche »</summary><p>Ton pseudo n'est pas encore ajouté, ou il est mal écrit. Les majuscules comptent.</p></details>
+<details><summary>Je ne peux pas installer Tailscale</summary><p>Joue avec l'ancienne adresse, sans rien installer. Ce sera plus lent.</p><div class="adresse"><code id="tunnel">edu-hungary.tun.ply.gg</code><button class="copier" data-copie="tunnel">Copier</button></div></details>
+<details><summary>Est-ce que mon PC est exposé ?</summary><p>D'après Tailscale, un PC partagé avec toi ne peut pas ouvrir de connexion vers le tien : c'est toi qui vas vers lui. Tu peux quitter Tailscale quand tu ne joues pas.</p></details>
+
+<p class="fin">Le reste (commandes, métiers, prix) est dans le <a href="./">wiki Holidays</a>.</p>
+</main>
+<script>
+const cases=[...document.querySelectorAll('.fait input')];
+function maj(){
+  cases.forEach(c=>c.closest('.etape').classList.toggle('ok',c.checked));
+  const n=cases.filter(c=>c.checked).length;
+  document.getElementById('barre').style.width=n/cases.length*100+'%';
+  document.getElementById('compte').textContent=n+' / '+cases.length;
+  try{localStorage.setItem('tuto',cases.map(c=>+c.checked).join(''))}catch(e){}
+}
+try{const s=localStorage.getItem('tuto')||'';cases.forEach((c,i)=>c.checked=s[i]==='1')}catch(e){}
+cases.forEach(c=>c.addEventListener('change',maj));
+document.querySelectorAll('.copier').forEach(b=>b.addEventListener('click',async()=>{
+  const t=document.getElementById(b.dataset.copie);
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent='Copié ✓'}
+  catch(e){getSelection().selectAllChildren(t);b.textContent='Sélectionné : Ctrl+C'}
+  setTimeout(()=>b.textContent='Copier',2500);
+}));
+maj();
+</script>
+</body>
+</html>
